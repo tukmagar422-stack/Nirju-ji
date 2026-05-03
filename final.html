@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>💌 For Nirju Ji</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle, #000, #111);
+  font-family: monospace;
+  color: pink;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.page {
+  display: none;
+  max-width: 85%;
+  animation: fade 1s ease;
+}
+
+.active {
+  display: block;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: pink;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* hearts */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h2>💌 Page 1 😭</h2>
+  <p>
+Hey Nirju ji 💕<br><br>
+I don’t know how to start this properly… 🤧<br>
+but I just want to tell you something from my heart 💔
+  </p>
+  <button onclick="next(2)">Next ➡️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <h2>💖 Page 2 😭</h2>
+  <p>
+I’ve been thinking about you for a long time… 💭<br>
+Even when we didn’t talk, you were still in my thoughts 🤧❤️<br><br>
+Every small moment with you meant a lot to me 💕
+  </p>
+  <button onclick="next(3)">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <h2>🌙 Page 3 💔</h2>
+  <p>
+Maybe you didn’t notice… 😭<br>
+but I was always waiting for you 🤧<br><br>
+Not just for a reply… but for you to be part of my life 💖
+  </p>
+  <button onclick="next(4)">Next ➡️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <h2>💌 Page 4 😢</h2>
+  <p>
+You became someone very special to me ❤️😭<br><br>
+I don’t know what you feel… 🤧<br>
+but my feelings were always true for you 💔
+  </p>
+  <button onclick="next(5)">Next ➡️</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+  <h2>💖 Final Page 😭🤧</h2>
+  <p>
+Nirju ji 💕<br><br>
+I just want you to know one thing… 💌<br><br>
+You will always be important to me 💖😭<br><br>
+Even if you don’t feel the same, I’ll still respect you and wish you happiness 🌸🤧
+  </p>
+</div>
+
+<script>
+function next(page) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("p" + page).classList.add("active");
+}
+
+/* floating hearts */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 250);
+</script>
+
+</body>
+</html>
